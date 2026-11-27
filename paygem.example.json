@@ -1,0 +1,76 @@
+{
+  "_doc": "paygem 完整参考配置。复制成 paygem.json 即可用：cp paygem.example.json paygem.json。删掉 paygem.json 则恢复内置默认值（首次 serve 会自动生成一份最小配置）。",
+  "_doc_quickstart": "只想跑起来：只需 gateway + session_pool.max 两项。其余保持默认。",
+
+  "gateway": "https://generativelanguage.google.gateway-402.com",
+  "_doc_gateway": "上游网关。默认是 pay.sh 官方 402 网关，serve 会自动托管 USDT 过滤代理（绕过 pay CLI 固定选 USDC 导致的 Custom:58）。若手动起代理：python3 -m paygem.usdt_proxy --port 8897，然后把它改成 http://127.0.0.1:8897",
+
+  "pay_bin": "pay",
+  "_doc_pay_bin": "pay CLI 路径。写 \"pay\" 表示从 PATH 查找；仓库内安装可写 \"/opt/paygem/bin/pay\"。",
+
+  "model": "gemini-embedding-2",
+  "_doc_model": "可选 gemini-embedding-2 / gemini-embedding-2-preview / gemini-embedding-001。写别的会被静默回落成 gemini-embedding-2。",
+
+  "host": "127.0.0.1",
+  "port": 8790,
+  "_doc_bind": "默认只绑本机。要让别的机器访问：host 改 0.0.0.0，并且**必须**设 api_key。",
+
+  "api_key": null,
+  "_doc_api_key": "null = 不校验（仅本机安全）。对外暴露必须设随机串，否则任何人都能烧你的钱。支持三种传法：Authorization: Bearer <key> / x-goog-api-key: <key> / ?key=<key>",
+
+  "max_inflight": 128,
+  "_doc_max_inflight": "同时在处理的 HTTP 请求上限，超出直接 503（不排队）。New API / 多用户并发建议 >=128；单进程 Rust 版可稳定扛百级并发，真实并发由 session_pool.max（每条锁 0.25 USDT）按需流控。",
+
+  "batch_size": 15,
+  "timeout_s": 180.0,
+  "upstream_timeout_s": 90.0,
+  "upstream_pool_idle_timeout_s": 90.0,
+  "upstream_pool_max_idle_per_host": 64,
+  "cache_size": 2000,
+  "cache_max_mb": 16.0,
+  "_doc_cache": "cache_size 与 cache_max_mb（MB 字节预算，0=禁用）共同约束 LRU。paygem-rs 使用紧凑 f32 存储（12KB/条，比 Python 省 8 倍）。",
+
+  "dedup_inflight": true,
+  "_doc_dedup": "相同文本的并发请求合并成一次上游调用。",
+
+  "aggregate_enabled": false,
+  "_doc_aggregate": "跨请求批聚合：把 N 个请求的文本合成 M 个上游 batch（每次 pay fetch ≈ 一次 402 + 一次链上 session open ≈ 765ms）。吞吐不够再开。",
+  "aggregate_linger_ms": 20.0,
+  "aggregate_max_batch": 100,
+  "aggregate_workers": 8,
+  "aggregate_queue_depth": 64,
+  "aggregate_min_batch": 1,
+  "aggregate_max_wait_ms": 0.0,
+
+  "channels": [
+    {
+      "name": "paygem",
+      "account": "paygem",
+      "max_concurrency": 32,
+      "rate_per_sec": 25.0,
+      "weight": 1.0
+    }
+  ],
+  "_doc_channels": "一条通道 = 一个 pay 账户。account 对应 `pay account list` 里的名字。多账户可横向扩展并发。",
+
+  "rpc_url": "",
+  "_doc_rpc_url": "传给 pay CLI 的 Solana RPC。空 = 用 pay 内置默认。实测 mainnet-beta 38ms / metaplex 7ms / publicnode 119ms。",
+
+  "session_pool": {
+    "min": 4,
+    "max": 8,
+    "ceil": 64,
+    "ttl_s": 280.0,
+    "ttl_jitter_s": 25.0,
+    "keepalive_interval_s": 0.0,
+    "keepalive_target": 0,
+    "acquire_timeout_s": 30.0,
+    "max_concurrent_open": 4,
+    "grow_backoff_s": 60.0,
+    "grow_settle_s": 20.0,
+    "grow_max_fails": 2,
+    "save_debounce_s": 30.0,
+    "payment_block_s": 60.0,
+    "_doc": "全部时长均可在 paygem.json 或 PAYGEM_* 环境变量调整，零硬编码。ttl_s=0 不主动过期（仅靠 402 自愈）；ttl_jitter_s 为每条凭证随机错峰抖动防止冷清后惊群重开；keepalive_interval_s>0 时后台对最多 min 条核心凭证轻量续期；max 是资金护栏（每条锁 0.25 USDT），超过 ceil 一律钳制。"
+  }
+}

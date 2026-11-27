@@ -1,0 +1,19 @@
+[Unit]
+Description=paygem USDT-only MPP challenge proxy (绕过 pay CLI 固定选 USDC 导致的 Custom:58)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/paygem
+ExecStart=/usr/bin/python3 -m paygem.usdt_proxy --host 127.0.0.1 --port 8897 --mint usdt
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+MemoryMax=256M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

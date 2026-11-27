@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+var/
+*.log
+# 运行时配置：每台机器都不一样（gateway 指本地代理 / pay_bin 是绝对路径 /
+# account 是本机 pay 账户名）。入库会让 clone 下来的人直接连不上。
+# 参考模板见 paygem.example.json；首次 serve 也会自动生成一份。
+paygem.json
+paygem.local.json
+bin/pay
+bin/paygem-rs
+target/
+scripts/*.bak-*
