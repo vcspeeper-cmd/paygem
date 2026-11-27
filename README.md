@@ -15,6 +15,27 @@ pay.sh Gemini Embedding 高并发通道池 —— 一个通道支持大量并发
 
 > 适用对象：**完全没接触过 Solana / pay.sh / paygem 的绝对新手**。照着从第 1 步做到第 6 步，每一步都有「做完应该看到什么」。
 
+### 第 0 步（可选）：先注册 Gate，拿手续费返现
+
+> 后面第 3 步要从交易所提 USDT 到 Solana，Gate 是最常用的渠道之一。如果你还没有 Gate 账户，可以走下面的**推荐链接**：你能拿到**手续费返现**，我也能拿到一点返佣 —— 双赢，不影响你使用 paygem 的任何功能。已有账户请直接跳到第 1 步。
+
+**两步走，顺序不能反：**
+
+| 顺序  | 做什么                                                                 | 入口                                                                                                                     |
+| :---: | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **①** | 用邀请码注册 Gate，**并完成 KYC 实名认证**（不 KYC 无法提币）          | [注册 Gate（手续费返现）](https://www.gatewebsite.com/zh/referral/registry?ref=NYNRLXNMHZ&ref_type=103&page=superRebate) |
+| **②** | 注册并完成 KYC 后，在 **Gate App** 内使用 GateCard 邀请码开通 GateCard | [领取 GateCard](https://api-normal-v2.xtwlps.com/card/redirect?key=invite&invite_code=NYNRLXNMHZ)                        |
+
+需要手动填写邀请码时：
+
+```text
+NYNRLXNMHZ
+```
+
+> ⚠️ **顺序很重要**：必须**先**用邀请码注册 Gate 并完成 KYC，**再**在 App 内使用 GateCard 邀请码；反过来 GateCard 邀请码会失效。
+
+---
+
 ### 先花 30 秒搞懂原理（不怕被扣光）
 
 1. Google 的 Gemini Embedding（`gemini-embedding-2`）在 `pay.sh` 网关上**按 token 计费是 $0.00**（不要钱）。
@@ -95,6 +116,8 @@ bash scripts/install.sh
 下面提供 3 种常见转账渠道：
 
 #### 渠道 1：从交易所提现（Binance / OKX / Gate / Bybit 等，最简单）
+
+> 还没有 Gate 账户？先看上面的 **第 0 步**——用邀请码注册可拿手续费返现；注册后必须完成 **KYC 实名认证** 才能提币。
 
 1. 打开交易所 App/网页 → **资产 / 提币（Withdraw）** → 币种选 **USDT**。
 2. **链上提现网络**选择 **Solana（SOL）**。
