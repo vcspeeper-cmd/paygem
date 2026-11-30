@@ -21,10 +21,12 @@ pay.sh Gemini Embedding 高并发通道池 —— 一个通道支持大量并发
 
 **两步走，顺序不能反：**
 
-| 顺序  | 做什么                                                                 | 入口                                                                                                                     |
-| :---: | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **①** | 用邀请码注册 Gate，**并完成 KYC 实名认证**（不 KYC 无法提币）          | [注册 Gate（手续费返现）](https://www.gatewebsite.com/zh/referral/registry?ref=NYNRLXNMHZ&ref_type=103&page=superRebate) |
-| **②** | 注册并完成 KYC 后，在 **Gate App** 内使用 GateCard 邀请码开通 GateCard | [领取 GateCard](https://api-normal-v2.xtwlps.com/card/redirect?key=invite&invite_code=NYNRLXNMHZ)                        |
+| 顺序  | 做什么                                                                 | 入口                                                                                                                   |
+| :---: | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **①** | 用邀请码注册 Gate，**并完成 KYC 实名认证**（不 KYC 无法提币）          | [注册 Gate（活动入口 · 手续费返现）](https://www.gate.com/campaigns/7139?ref=NYNRLXNMHZ&ref_type=132&utm_cmp=UyxiYUf5) |
+| **②** | 注册并完成 KYC 后，在 **Gate App** 内使用 GateCard 邀请码开通 GateCard | [领取 GateCard](https://api-normal-v2.xtwlps.com/card/redirect?key=invite&invite_code=NYNRLXNMHZ)                      |
+
+> 活动页打不开时的备用注册入口：[Gate 推荐注册](https://www.gatewebsite.com/zh/referral/registry?ref=NYNRLXNMHZ&ref_type=103&page=superRebate)
 
 需要手动填写邀请码时：
 
@@ -117,7 +119,7 @@ bash scripts/install.sh
 
 #### 渠道 1：从交易所提现（Binance / OKX / Gate / Bybit 等，最简单）
 
-> 还没有 Gate 账户？先看上面的 **第 0 步**——用邀请码注册可拿手续费返现；注册后必须完成 **KYC 实名认证** 才能提币。
+> 还没有 Gate 账户？先看上面的 **第 0 步**——用邀请码注册可拿手续费返现；注册后必须完成 **KYC 实名认证** 才能提币。活动入口：[Gate 活动页](https://www.gate.com/campaigns/7139?ref=NYNRLXNMHZ&ref_type=132&utm_cmp=UyxiYUf5)
 
 1. 打开交易所 App/网页 → **资产 / 提币（Withdraw）** → 币种选 **USDT**。
 2. **链上提现网络**选择 **Solana（SOL）**。
